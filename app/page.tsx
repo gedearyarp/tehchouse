@@ -45,20 +45,20 @@ const featured = [
 
 const services = [
   {
-    name: "Web Development",
-    description: "Fast, modern websites and web apps built to convert — not just look good.",
+    name: "Engineering",
+    description: "Front-end and back-end engineering — from internal tools to customer-facing platforms.",
   },
   {
-    name: "Product Engineering",
-    description: "Full-stack digital products, from internal tools to customer-facing platforms.",
+    name: "AI Integration",
+    description: "Integrate, enhance and scale AI-powered applications.",
   },
   {
-    name: "Booking & Management Systems",
-    description: "Custom software for operations: scheduling, inventory, client management.",
+    name: "Product Design",
+    description: "UI/UX, user research, branding, and design systems.",
   },
   {
-    name: "E-Commerce",
-    description: "Online stores built to sell — integrated with your inventory and payment flow.",
+    name: "Website Design & Development",
+    description: "Landing pages, marketing sites and SEO.",
   },
 ];
 
