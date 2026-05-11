@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useState, useEffect } from "react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
@@ -26,12 +27,15 @@ export function Nav() {
     >
       <div className="max-w-[1200px] mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
         {/* Logo */}
-        <Link
-          href="/"
-          className="text-white font-extrabold text-lg tracking-tight"
-          style={{ fontFamily: "var(--font-archivo)" }}
-        >
-          TehcHouse
+        <Link href="/" className="flex items-center">
+          <Image
+            src="/logo.svg"
+            alt="TehcHouse"
+            width={102}
+            height={45}
+            priority
+            className="h-[26px] w-auto"
+          />
         </Link>
 
         {/* Desktop nav */}
