@@ -1,0 +1,90 @@
+import type { Metadata } from "next";
+import { Archivo, DM_Sans } from "next/font/google";
+import { GeistMono } from "geist/font/mono";
+import "./globals.css";
+
+const archivo = Archivo({
+  subsets: ["latin"],
+  variable: "--font-archivo",
+  axes: ["wdth"],
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
+});
+
+export const metadata: Metadata = {
+  title: "TehcHouse — Digital Products That Scale",
+  description:
+    "We build software for businesses that need to move fast and look like they've been around longer. From 0 to 3 million users, acquired. Now building yours.",
+  openGraph: {
+    title: "TehcHouse — Digital Products That Scale",
+    description:
+      "From 0 to 3 million users, acquired. Now building yours.",
+    url: "https://tehchouse.com",
+    siteName: "TehcHouse",
+    images: [
+      {
+        url: "https://tehchouse.com/og.png",
+        width: 1200,
+        height: 630,
+        alt: "TehcHouse — Digital Products That Scale",
+      },
+    ],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "TehcHouse — Digital Products That Scale",
+    description: "From 0 to 3 million users, acquired. Now building yours.",
+    images: ["https://tehchouse.com/og.png"],
+  },
+  metadataBase: new URL("https://tehchouse.com"),
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html
+      lang="en"
+      className={`${archivo.variable} ${dmSans.variable} ${GeistMono.variable} h-full antialiased`}
+    >
+      <body className="min-h-full flex flex-col bg-[#0D0D0D] text-white overflow-x-hidden">
+        {/* Grain texture */}
+        <div
+          className="pointer-events-none fixed inset-0 z-0"
+          style={{
+            backgroundImage: "url('/grain.svg')",
+            backgroundRepeat: "repeat",
+            opacity: 0.09,
+            mixBlendMode: "overlay",
+          }}
+        />
+        {/* Blue spotlight — top-center */}
+        <div
+          className="pointer-events-none fixed inset-0 z-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 80% 50% at 50% -10%, rgba(40,154,204,0.22) 0%, transparent 70%)",
+          }}
+        />
+        {/* Orange warmth — bottom */}
+        <div
+          className="pointer-events-none fixed inset-0 z-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 60% 40% at 50% 110%, rgba(229,100,45,0.15) 0%, transparent 65%)",
+          }}
+        />
+        {/* Page content */}
+        <div className="relative z-10 flex flex-col min-h-screen">
+          {children}
+        </div>
+      </body>
+    </html>
+  );
+}
