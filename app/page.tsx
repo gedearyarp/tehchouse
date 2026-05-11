@@ -235,10 +235,9 @@ export default function HomePage() {
             </div>
             <Link
               href="/contact"
-              className="shrink-0 inline-block bg-brand-orange hover:bg-brand-orange-hover text-white
-                         font-semibold px-7 py-4 text-[15px] tracking-wide transition-colors duration-150"
+              className="shrink-0 text-[15px] font-semibold text-white underline underline-offset-4 hover:text-brand-orange transition-colors duration-150"
             >
-              Book a call
+              Book a call →
             </Link>
           </div>
         </section>
