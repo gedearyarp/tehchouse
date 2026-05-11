@@ -5,41 +5,51 @@ import { Footer } from "@/components/footer";
 
 export const metadata: Metadata = {
   title: "Services — TehcHouse",
-  description: "Web development, product engineering, booking systems, and e-commerce — built to scale.",
+  description: "Engineering and creative services — front-end, back-end, AI integration, product design, and website development.",
 };
 
-const services = [
+const categories = [
   {
-    id: "01",
-    name: "Web Development",
-    short: "Websites that convert, not just impress.",
-    description:
-      "Fast, modern websites built on Next.js and shipped to a global CDN. We care about performance, SEO, and the moment a visitor decides whether to trust you.",
-    deliverables: ["Marketing site", "Landing pages", "Blog / content hub", "Web app UI"],
+    label: "Engineering",
+    services: [
+      {
+        id: "01",
+        name: "Engineering",
+        short: "Front-end and back-end engineering.",
+        description:
+          "We built Photosolve from zero to 3 million users. We know how to architect a system that can grow — and how to keep it simple until it needs to.",
+        deliverables: ["Web apps", "Mobile apps (iOS + Android)", "Backend APIs", "Admin dashboards", "Internal tools"],
+      },
+      {
+        id: "02",
+        name: "AI Integration",
+        short: "Integrate, enhance and scale AI-powered applications.",
+        description:
+          "We build AI-native features and integrate LLMs into existing products — from prompt engineering to production pipelines that handle real load.",
+        deliverables: ["LLM integration", "AI-powered features", "Automation workflows", "Model fine-tuning"],
+      },
+    ],
   },
   {
-    id: "02",
-    name: "Product Engineering",
-    short: "Full-stack products, from API to UI.",
-    description:
-      "We built Photosolve from zero to 3 million users. We know how to architect a system that can grow — and how to keep it simple until it needs to.",
-    deliverables: ["Mobile apps (iOS + Android)", "Backend APIs", "Admin dashboards", "Internal tools"],
-  },
-  {
-    id: "03",
-    name: "Booking & Management Systems",
-    short: "Operational software that actually gets used.",
-    description:
-      "Scheduling, inventory, client management — built for how your business actually runs, not how a SaaS template assumes it does.",
-    deliverables: ["Appointment scheduling", "Inventory management", "CRM / client portals", "Staff dashboards"],
-  },
-  {
-    id: "04",
-    name: "E-Commerce",
-    short: "Online stores built to sell.",
-    description:
-      "Integrated with your inventory and payment flow. We build for the full customer journey — from landing to checkout to repeat purchase.",
-    deliverables: ["Product catalog", "Checkout + payments", "Inventory sync", "Customer accounts"],
+    label: "Creative",
+    services: [
+      {
+        id: "03",
+        name: "Product Design",
+        short: "UI/UX, user research, branding, and design systems.",
+        description:
+          "Design that converts and scales. We go from wireframe to polished design system — every component documented, every interaction considered.",
+        deliverables: ["UI/UX design", "User research", "Branding", "Design systems"],
+      },
+      {
+        id: "04",
+        name: "Website Design & Development",
+        short: "Landing pages, marketing sites and SEO.",
+        description:
+          "Fast, modern websites built to convert — not just look good. We care about performance, SEO, and the moment a visitor decides whether to trust you.",
+        deliverables: ["Marketing sites", "Landing pages", "SEO optimization", "Web app UI"],
+      },
+    ],
   },
 ];
 
@@ -83,34 +93,45 @@ export default function ServicesPage() {
 
           {/* Service list */}
           <div className="grid md:grid-cols-2 gap-px border border-border mb-20">
-            {services.map(({ id, name, short, description, deliverables }) => (
-              <div key={id} className="border-b border-r border-border p-10">
-                <div className="flex items-start gap-4 mb-4">
-                  <p
-                    className="text-brand-orange font-mono text-sm shrink-0 mt-0.5"
-                    style={{ fontFamily: "var(--font-geist-mono)" }}
-                  >
-                    {id}
+            {categories.map(({ label, services }) => (
+              <div key={label} className="border-r border-border last:border-r-0">
+                {/* Category header */}
+                <div className="px-10 py-6 border-b border-border">
+                  <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-faint">
+                    {label}
                   </p>
-                  <div>
-                    <p
-                      className="text-white font-bold text-lg uppercase tracking-wide mb-1"
-                      style={{ fontFamily: "var(--font-archivo)" }}
-                    >
-                      {name}
-                    </p>
-                    <p className="text-faint text-sm mb-4">{short}</p>
-                    <p className="text-muted-foreground text-sm leading-relaxed mb-5">{description}</p>
-                    <ul className="space-y-1">
-                      {deliverables.map((d) => (
-                        <li key={d} className="flex gap-2 text-sm text-faint">
-                          <span className="text-brand-orange shrink-0">—</span>
-                          <span>{d}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
                 </div>
+                {/* Services in category */}
+                {services.map(({ id, name, short, description, deliverables }) => (
+                  <div key={id} className="border-b border-border p-10 last:border-b-0">
+                    <div className="flex items-start gap-4 mb-4">
+                      <p
+                        className="text-brand-orange font-mono text-sm shrink-0 mt-0.5"
+                        style={{ fontFamily: "var(--font-geist-mono)" }}
+                      >
+                        {id}
+                      </p>
+                      <div>
+                        <p
+                          className="text-white font-bold text-lg uppercase tracking-wide mb-1"
+                          style={{ fontFamily: "var(--font-archivo)" }}
+                        >
+                          {name}
+                        </p>
+                        <p className="text-faint text-sm mb-4">{short}</p>
+                        <p className="text-muted-foreground text-sm leading-relaxed mb-5">{description}</p>
+                        <ul className="space-y-1">
+                          {deliverables.map((d) => (
+                            <li key={d} className="flex gap-2 text-sm text-faint">
+                              <span className="text-brand-orange shrink-0">—</span>
+                              <span>{d}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                ))}
               </div>
             ))}
           </div>
