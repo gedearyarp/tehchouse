@@ -76,7 +76,7 @@ export default function ConfirmedPage() {
             href="/work"
             className="inline-block text-muted-foreground text-sm underline underline-offset-4 hover:text-white transition-colors"
           >
-            View our work →
+            See our work →
           </Link>
         </div>
       </div>
