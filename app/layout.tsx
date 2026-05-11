@@ -57,11 +57,11 @@ export default function RootLayout({
         {/* Grain texture — inline SVG so feTurbulence filter actually renders (CSS bg-image sandboxes it) */}
         <svg
           className="pointer-events-none fixed inset-0 z-0 w-full h-full"
-          style={{ opacity: 0.4, mixBlendMode: "screen" }}
+          style={{ opacity: 0.18, mixBlendMode: "screen" }}
           aria-hidden="true"
         >
           <filter id="grain">
-            <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" />
+            <feTurbulence type="fractalNoise" baseFrequency="0.80" numOctaves="4" stitchTiles="stitch" />
             <feColorMatrix type="saturate" values="0" />
           </filter>
           <rect width="100%" height="100%" filter="url(#grain)" />
