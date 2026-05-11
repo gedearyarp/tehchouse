@@ -182,7 +182,7 @@ export default function HomePage() {
                     </div>
                   ))}
                 </div>
-                <p className="text-xs text-faint mt-5 opacity-0 group-hover:opacity-100 transition-opacity duration-150">
+                <p className="text-xs text-faint group-hover:text-brand-orange mt-5 transition-colors duration-150">
                   Visit site →
                 </p>
               </a>
