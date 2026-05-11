@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 
 export const metadata: Metadata = {
   title: "Work — TehcHouse",
-  description: "See what we've built: Photosolve, an AI-powered learning app used by 3M+ students worldwide. Acquired by solvely.ai.",
+  description: "See what we've built: Photosolve (acquired), Resumify, and Habita — AI-powered products used by millions.",
 };
 
 export default function WorkPage() {
@@ -24,7 +25,7 @@ export default function WorkPage() {
           >
             Products we&apos;ve
             <br />
-            shipped.
+            shipped
           </h1>
 
           <p className="text-muted-foreground text-lg mb-20 max-w-lg">
@@ -41,13 +42,24 @@ export default function WorkPage() {
                   <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-faint mb-3">
                     Case study · 2024
                   </p>
-                  <h2
-                    className="text-3xl md:text-4xl font-extrabold text-white mb-2"
-                    style={{ fontFamily: "var(--font-archivo)" }}
-                  >
-                    Photosolve
-                  </h2>
-                  <p className="text-sm text-faint">Acquired by solvely.ai · photosolve.io</p>
+                  <Image
+                    src="/clients/photosolve.png"
+                    alt="Photosolve"
+                    width={901}
+                    height={154}
+                    className="h-8 w-auto mb-3"
+                  />
+                  <div className="flex items-center gap-4">
+                    <p className="text-sm text-faint">Acquired by solvely.ai</p>
+                    <a
+                      href="https://photosolve.io"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm text-brand-orange hover:text-brand-orange-hover transition-colors"
+                    >
+                      Visit site ↗
+                    </a>
+                  </div>
                 </div>
 
                 <div className="flex flex-wrap gap-10 md:gap-16 shrink-0">
@@ -142,6 +154,254 @@ export default function WorkPage() {
                 </p>
                 <footer className="text-sm text-faint">
                   Ghani Rasyid — CEO, Photosolve
+                </footer>
+              </blockquote>
+            </div>
+          </article>
+
+          {/* Resumify case study */}
+          <article className="border border-border mb-16">
+
+            {/* Header */}
+            <div className="p-10 md:p-16 border-b border-border">
+              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-8">
+                <div>
+                  <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-faint mb-3">
+                    Case study · 2025
+                  </p>
+                  <Image
+                    src="/clients/resumify.png"
+                    alt="Resumify"
+                    width={723}
+                    height={150}
+                    className="h-8 w-auto mb-3"
+                  />
+                  <a
+                    href="https://resumify.id"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-brand-orange hover:text-brand-orange-hover transition-colors"
+                  >
+                    Visit site ↗
+                  </a>
+                </div>
+
+                <div className="flex flex-wrap gap-10 md:gap-16 shrink-0">
+                  {[
+                    { metric: "1,000+", label: "Resumes in month one" },
+                    { metric: "8 weeks", label: "Concept to launch" },
+                    { metric: "AI-powered", label: "Resume tailoring" },
+                  ].map(({ metric, label }) => (
+                    <div key={label}>
+                      <p
+                        className="text-2xl font-extrabold text-white"
+                        style={{ fontFamily: "var(--font-archivo)" }}
+                      >
+                        {metric}
+                      </p>
+                      <p className="text-sm text-faint mt-1">{label}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* What it is */}
+            <div className="p-10 md:p-16 border-b border-border">
+              <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-faint mb-6">
+                What it is
+              </p>
+              <p className="text-muted-foreground text-base leading-relaxed max-w-2xl mb-4">
+                Resumify is an AI-powered resume builder that generated over 1,000 resumes in its first month. Job seekers paste any job description and Resumify tailors their resume for it — surfacing the right keywords, suggesting edits, and generating interview questions tuned to their experience.
+              </p>
+              <p className="text-muted-foreground text-base leading-relaxed max-w-2xl">
+                Built end-to-end by TehcHouse: product design, AI integration, backend architecture, and production deployment — all in 8 weeks.
+              </p>
+            </div>
+
+            {/* Project details grid */}
+            <div className="grid md:grid-cols-3 border-b border-border">
+              <div className="p-10 md:p-12 md:border-r border-border border-b md:border-b-0">
+                <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-faint mb-5">
+                  // Project scope
+                </p>
+                <ul className="space-y-2">
+                  {["Product Design", "AI Integration", "Backend & API Architecture", "Deployment & Launch Support"].map((item) => (
+                    <li key={item} className="flex gap-2 text-sm text-muted-foreground">
+                      <span className="text-brand-orange shrink-0">—</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="p-10 md:p-12 md:border-r border-border border-b md:border-b-0">
+                <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-faint mb-5">
+                  // Timeline
+                </p>
+                <p className="text-3xl font-extrabold text-white mb-2" style={{ fontFamily: "var(--font-archivo)" }}>
+                  8 weeks
+                </p>
+                <p className="text-sm text-faint leading-relaxed">
+                  From concept and design to AI integration and production-ready launch.
+                </p>
+              </div>
+
+              <div className="p-10 md:p-12">
+                <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-faint mb-5">
+                  // Tech stack
+                </p>
+                <ul className="space-y-2">
+                  {["TypeScript", "Supabase", "OpenRouter", "Vercel"].map((tech) => (
+                    <li key={tech} className="flex gap-2 text-sm text-muted-foreground">
+                      <span
+                        className="text-brand-orange font-mono text-xs shrink-0 mt-0.5"
+                        style={{ fontFamily: "var(--font-geist-mono)" }}
+                      >
+                        //
+                      </span>
+                      <span>{tech}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Testimonial */}
+            <div className="p-10 md:p-16">
+              <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-faint mb-8">
+                Client
+              </p>
+              <blockquote className="border-l-2 border-brand-orange pl-6 mb-6">
+                <p className="text-white text-xl md:text-2xl font-semibold leading-snug mb-4">
+                  &ldquo;Tehc House brought our vision to life with incredible speed and precision. Their team truly understands how to build products that scale.&rdquo;
+                </p>
+                <footer className="text-sm text-faint">
+                  Resumify Team
+                </footer>
+              </blockquote>
+            </div>
+          </article>
+
+          {/* Habita case study */}
+          <article className="border border-border mb-16">
+
+            {/* Header */}
+            <div className="p-10 md:p-16 border-b border-border">
+              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-8">
+                <div>
+                  <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-faint mb-3">
+                    Case study · 2025
+                  </p>
+                  <Image
+                    src="/clients/habita.png"
+                    alt="Habita"
+                    width={478}
+                    height={135}
+                    className="h-8 w-auto mb-3"
+                  />
+                  <a
+                    href="https://habita.space"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-brand-orange hover:text-brand-orange-hover transition-colors"
+                  >
+                    Visit site ↗
+                  </a>
+                </div>
+
+                <div className="flex flex-wrap gap-10 md:gap-16 shrink-0">
+                  {[
+                    { metric: "12 weeks", label: "Concept to launch" },
+                    { metric: "LA-focused", label: "Real estate market" },
+                    { metric: "AI-native", label: "Property discovery" },
+                  ].map(({ metric, label }) => (
+                    <div key={label}>
+                      <p
+                        className="text-2xl font-extrabold text-white"
+                        style={{ fontFamily: "var(--font-archivo)" }}
+                      >
+                        {metric}
+                      </p>
+                      <p className="text-sm text-faint mt-1">{label}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* What it is */}
+            <div className="p-10 md:p-16 border-b border-border">
+              <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-faint mb-6">
+                What it is
+              </p>
+              <p className="text-muted-foreground text-base leading-relaxed max-w-2xl mb-4">
+                Habita is an AI-powered real estate discovery platform built for the Los Angeles rental market. Users find verified listings through a clean map-driven interface, and Hailey — the built-in AI assistant — answers questions about neighborhoods, amenities, and fit in plain conversation.
+              </p>
+              <p className="text-muted-foreground text-base leading-relaxed max-w-2xl">
+                TehcHouse built the full stack: a real-time data scraping pipeline, Supabase backend, Cloudflare Workers for edge delivery, and a modern Next.js frontend with Mixpanel analytics — production-ready in 12 weeks.
+              </p>
+            </div>
+
+            {/* Project details grid */}
+            <div className="grid md:grid-cols-3 border-b border-border">
+              <div className="p-10 md:p-12 md:border-r border-border border-b md:border-b-0">
+                <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-faint mb-5">
+                  // Project scope
+                </p>
+                <ul className="space-y-2">
+                  {["Property Listing Engine", "Data Scraping Pipeline", "Supabase Backend", "Modern Frontend"].map((item) => (
+                    <li key={item} className="flex gap-2 text-sm text-muted-foreground">
+                      <span className="text-brand-orange shrink-0">—</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="p-10 md:p-12 md:border-r border-border border-b md:border-b-0">
+                <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-faint mb-5">
+                  // Timeline
+                </p>
+                <p className="text-3xl font-extrabold text-white mb-2" style={{ fontFamily: "var(--font-archivo)" }}>
+                  12 weeks
+                </p>
+                <p className="text-sm text-faint leading-relaxed">
+                  From concept and design to AI integration and production-ready launch.
+                </p>
+              </div>
+
+              <div className="p-10 md:p-12">
+                <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-faint mb-5">
+                  // Tech stack
+                </p>
+                <ul className="space-y-2">
+                  {["Next.js", "Supabase", "Cloudflare Workers", "Tailwind CSS", "Mixpanel"].map((tech) => (
+                    <li key={tech} className="flex gap-2 text-sm text-muted-foreground">
+                      <span
+                        className="text-brand-orange font-mono text-xs shrink-0 mt-0.5"
+                        style={{ fontFamily: "var(--font-geist-mono)" }}
+                      >
+                        //
+                      </span>
+                      <span>{tech}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {/* Testimonial */}
+            <div className="p-10 md:p-16">
+              <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-faint mb-8">
+                Client
+              </p>
+              <blockquote className="border-l-2 border-brand-orange pl-6 mb-6">
+                <p className="text-white text-xl md:text-2xl font-semibold leading-snug mb-4">
+                  &ldquo;Tehc House built Habita Space exactly how we envisioned it — fast, scalable, and beautifully executed.&rdquo;
+                </p>
+                <footer className="text-sm text-faint">
+                  Habita Space Team
                 </footer>
               </blockquote>
             </div>

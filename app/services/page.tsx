@@ -74,7 +74,7 @@ export default function ServicesPage() {
           >
             What we
             <br />
-            build.
+            build
           </h1>
 
           <p className="text-muted-foreground text-lg mb-20 max-w-lg">
