@@ -54,16 +54,18 @@ export default function RootLayout({
       className={`${archivo.variable} ${dmSans.variable} ${GeistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#0D0D0D] text-white overflow-x-hidden">
-        {/* Grain texture */}
-        <div
-          className="pointer-events-none fixed inset-0 z-0"
-          style={{
-            backgroundImage: "url('/grain.svg')",
-            backgroundRepeat: "repeat",
-            opacity: 0.09,
-            mixBlendMode: "overlay",
-          }}
-        />
+        {/* Grain texture — inline SVG so feTurbulence filter actually renders (CSS bg-image sandboxes it) */}
+        <svg
+          className="pointer-events-none fixed inset-0 z-0 w-full h-full"
+          style={{ opacity: 0.4, mixBlendMode: "screen" }}
+          aria-hidden="true"
+        >
+          <filter id="grain">
+            <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" />
+            <feColorMatrix type="saturate" values="0" />
+          </filter>
+          <rect width="100%" height="100%" filter="url(#grain)" />
+        </svg>
         {/* Blue spotlight — top-center */}
         <div
           className="pointer-events-none fixed inset-0 z-0"
