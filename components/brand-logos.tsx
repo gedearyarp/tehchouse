@@ -29,9 +29,6 @@ export function BrandLogos() {
             </div>
           ))}
         </div>
-        <p className="text-center text-xs text-faint mt-10 max-w-sm mx-auto leading-relaxed">
-          Our foundation was shaped in the world&apos;s top tech environments, but our vision goes beyond them.
-        </p>
       </div>
     </section>
   );
