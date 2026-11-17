@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 const workedAt = [
+  { name: "Google",    src: "/companies/google.png",    w: 1532, h: 504, cls: "h-6"  },
   { name: "Amazon",    src: "/companies/amazon.png",    w: 1133, h: 343, cls: "h-5"  },
   { name: "Meta",      src: "/companies/meta.png",      w: 1218, h: 250, cls: "h-5"  },
   { name: "Speechify", src: "/companies/speechify.png", w: 1926, h: 326, cls: "h-5"  },
