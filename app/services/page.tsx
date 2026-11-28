@@ -2,69 +2,74 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
+import { label, pageTitle, primaryCta, sectionTitle } from "@/lib/styles";
 
 export const metadata: Metadata = {
-  title: "Services — TehcHouse",
-  description: "Engineering and creative services — front-end, back-end, AI integration, product design, and website development.",
+  title: "Services | TehcHouse",
+  description:
+    "Custom operational systems, dashboards and reporting, and automations built around how your business actually works. Start with a 4-week pilot.",
 };
 
-const categories = [
+const solutions = [
   {
-    label: "Engineering",
-    services: [
-      {
-        id: "01",
-        name: "Engineering",
-        short: "Front-end and back-end engineering.",
-        description:
-          "We built Photosolve from zero to 3 million users. We know how to architect a system that can grow — and how to keep it simple until it needs to.",
-        deliverables: ["Web apps", "Mobile apps (iOS + Android)", "Backend APIs", "Admin dashboards", "Internal tools"],
-      },
-      {
-        id: "02",
-        name: "AI Integration",
-        short: "Integrate, enhance and scale AI-powered applications.",
-        description:
-          "We build AI-native features and integrate LLMs into existing products — from prompt engineering to production pipelines that handle real load.",
-        deliverables: ["LLM integration", "AI-powered features", "Automation workflows", "Model fine-tuning"],
-      },
-    ],
+    id: "01",
+    name: "Custom Operational Systems",
+    short: "Internal tools and ERPs built around your actual workflow.",
+    description:
+      "We replace spreadsheets, paper forms and copy-pasting with one system that fits how your team already works, not the other way around.",
+    deliverables: ["Internal tools & ERPs", "Attendance & field operations", "Approvals & workflows", "Admin & role-based access"],
   },
   {
-    label: "Creative",
-    services: [
-      {
-        id: "03",
-        name: "Product Design",
-        short: "UI/UX, user research, branding, and design systems.",
-        description:
-          "Design that converts and scales. We go from wireframe to polished design system — every component documented, every interaction considered.",
-        deliverables: ["UI/UX design", "User research", "Branding", "Design systems"],
-      },
-      {
-        id: "04",
-        name: "Website Design & Development",
-        short: "Landing pages, marketing sites and SEO.",
-        description:
-          "Fast, modern websites built to convert — not just look good. We care about performance, SEO, and the moment a visitor decides whether to trust you.",
-        deliverables: ["Marketing sites", "Landing pages", "SEO optimization", "Web app UI"],
-      },
-    ],
+    id: "02",
+    name: "Dashboards & Reporting",
+    short: "Real-time visibility for management, in one screen.",
+    description:
+      "Leadership stops waiting days for reports. Everything your team records shows up live, so problems surface before they get expensive.",
+    deliverables: ["Executive dashboards", "Real-time KPIs", "Automated reports", "Data from every team in one place"],
+  },
+  {
+    id: "03",
+    name: "Automation & Integrations",
+    short: "Connect your tools and automate alerts, straight to WhatsApp.",
+    description:
+      "We connect the tools you already use and automate the repetitive work, so the right person gets the right alert at the right time.",
+    deliverables: ["WhatsApp alerts", "Tool & API integrations", "Automated workflows", "AI where it actually helps"],
   },
 ];
 
-const objections = [
+const steps = [
+  { id: "1", name: "Discovery", duration: "1-2 weeks", body: "We map your workflows and find the highest-impact problem." },
+  { id: "2", name: "Build", duration: "4 months", body: "We design and build the system around your process." },
+  { id: "3", name: "Rollout", duration: "Monthly", body: "We launch step by step and train your team." },
+  { id: "4", name: "Support", duration: "Monthly", body: "We maintain, improve, and add features as you grow." },
+];
+
+const packages = [
+  { name: "Pilot", duration: "4 weeks", body: "One high-impact workflow, digitized end to end." },
+  {
+    name: "Full Rollout",
+    duration: "4 months",
+    body: "Complete operational system, executive dashboard, and WhatsApp alerts.",
+  },
+  { name: "Retainer", duration: "Monthly", body: "Maintenance, new features, and ongoing support." },
+];
+
+const questions = [
   {
     q: "Will you understand my industry?",
-    a: "We've shipped products across ed-tech, wellness, retail, and professional services. We ask the right questions, study the right competitors, and build for your users — not a generic use case.",
+    a: "We start with discovery: we sit with your team, map how work actually flows and find the problem worth solving first. We've shipped for security services, wellness, retail, ed-tech and real estate.",
   },
   {
-    q: "Is the price worth it?",
-    a: "We don't pad estimates or scope bloat. You get a fixed scope, a fixed price, and a clear timeline. If the project grows, we talk about it before it happens.",
+    q: "Do we have to change how we work?",
+    a: "No. Off-the-shelf tools force you to adapt to them. We build around your existing process, then improve it step by step.",
+  },
+  {
+    q: "Is it a big commitment?",
+    a: "Start with a 4-week pilot on one workflow. If it works, roll out the full system. If it doesn't, you've only spent a month finding out.",
   },
   {
     q: "Can I rely on you long-term?",
-    a: "We built Photosolve and maintained it through acquisition. Our clients don't disappear after launch — we stay available for the next phase.",
+    a: "We roll out with your team and stay on for support. We built PhotoSolve and maintained it through acquisition. We don't disappear after launch.",
   },
 ];
 
@@ -72,95 +77,99 @@ export default function ServicesPage() {
   return (
     <>
       <Nav />
-      <main className="pt-16 flex flex-col items-center px-6 py-20 md:py-32">
+      <main className="flex flex-col items-center px-6 pt-36 pb-24 md:px-12 md:pt-44 md:pb-32">
         <div className="w-full max-w-[1200px]">
-          <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-faint mb-6">
-            Services
+          <p className={`${label} mb-8`}>[ The solution ]</p>
+          <h1 className={`${pageTitle} mb-6 max-w-[820px]`}>We build the systems that run your operations.</h1>
+          <p className="mb-20 max-w-lg text-lg text-[#B0B0B0]">
+            Built around how your business actually works, not generic software.
           </p>
 
-          <h1
-            className="text-4xl md:text-6xl font-extrabold leading-[1.02] text-white mb-6 max-w-2xl"
-            style={{ fontFamily: "var(--font-archivo)" }}
-          >
-            What we
-            <br />
-            build
-          </h1>
-
-          <p className="text-muted-foreground text-lg mb-20 max-w-lg">
-            From a single landing page to a 3-million-user platform. We work at the scale your business needs right now.
-          </p>
-
-          {/* Service list */}
-          <div className="grid md:grid-cols-2 gap-px border border-border mb-20">
-            {categories.map(({ label, services }) => (
-              <div key={label} className="border-r border-border last:border-r-0">
-                {/* Category header */}
-                <div className="px-10 py-6 border-b border-border">
-                  <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-faint">
-                    {label}
-                  </p>
-                </div>
-                {/* Services in category */}
-                {services.map(({ id, name, short, description, deliverables }) => (
-                  <div key={id} className="border-b border-border p-10 last:border-b-0">
-                    <div className="flex items-start gap-4 mb-4">
-                      <p
-                        className="text-brand-orange font-mono text-sm shrink-0 mt-0.5"
-                        style={{ fontFamily: "var(--font-geist-mono)" }}
-                      >
-                        {id}
-                      </p>
-                      <div>
-                        <p
-                          className="text-white font-bold text-lg uppercase tracking-wide mb-1"
-                          style={{ fontFamily: "var(--font-archivo)" }}
-                        >
-                          {name}
-                        </p>
-                        <p className="text-faint text-sm mb-4">{short}</p>
-                        <p className="text-muted-foreground text-sm leading-relaxed mb-5">{description}</p>
-                        <ul className="space-y-1">
-                          {deliverables.map((d) => (
-                            <li key={d} className="flex gap-2 text-sm text-faint">
-                              <span className="text-brand-orange shrink-0">—</span>
-                              <span>{d}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                ))}
+          {/* Solutions */}
+          <div className="mb-28 grid border border-border lg:grid-cols-3">
+            {solutions.map(({ id, name, short, description, deliverables }, i) => (
+              <div
+                key={id}
+                className={`p-8 md:p-10 ${i < solutions.length - 1 ? "border-b border-border lg:border-b-0 lg:border-r" : ""}`}
+              >
+                <p className="mb-6 font-mono text-sm text-brand-blue">{id}</p>
+                <h2 className="mb-2 text-2xl font-medium leading-tight tracking-[-0.02em]">{name}</h2>
+                <p className="mb-5 text-sm text-[#8C8C8C]">{short}</p>
+                <p className="mb-6 text-[15px] leading-relaxed text-[#B0B0B0]">{description}</p>
+                <ul className="space-y-2">
+                  {deliverables.map((d) => (
+                    <li key={d} className="flex gap-2.5 text-sm text-[#B0B0B0]">
+                      <span className="mt-0.5 shrink-0 font-mono text-xs text-brand-orange">{"//"}</span>
+                      <span>{d}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
 
-          {/* Objection handling */}
+          {/* How we work */}
+          <div className="mb-28">
+            <p className={`${label} mb-6`}>[ How we work ]</p>
+            <h2 className={`${sectionTitle} mb-14 max-w-[640px]`}>From first call to a system your team uses daily.</h2>
+            <ol className="grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
+              {steps.map(({ id, name, duration, body }) => (
+                <li key={id} className="bg-[#0D0D0D] p-8">
+                  <span className="mb-10 inline-flex size-7 items-center justify-center border border-white/40 font-mono text-xs">
+                    {id}
+                  </span>
+                  <p className="mb-3 flex flex-wrap items-baseline gap-x-3">
+                    <span className="font-heading text-2xl font-medium tracking-[-0.02em]">{name}</span>
+                    <span className="font-mono text-[11px] tracking-[0.12em] text-[#8C8C8C]">[ {duration} ]</span>
+                  </p>
+                  <p className="text-[15px] leading-relaxed text-[#B0B0B0]">{body}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+
+          {/* Packages */}
+          <div className="mb-28">
+            <p className={`${label} mb-6`}>[ Packages ]</p>
+            <h2 className={`${sectionTitle} mb-14 max-w-[640px]`}>Start small. Scale when it works.</h2>
+            <div className="grid gap-5 md:grid-cols-3">
+              {packages.map(({ name, duration, body }, i) => (
+                <div
+                  key={name}
+                  className={`border p-8 md:p-10 ${i === 0 ? "border-brand-orange bg-brand-orange/[0.06]" : "border-border bg-surface/60"}`}
+                >
+                  <p className="mb-6 flex flex-wrap items-baseline gap-x-3">
+                    <span className="font-heading text-[28px] font-medium tracking-[-0.03em]">{name}</span>
+                    <span className="font-mono text-[11px] tracking-[0.12em] text-[#8C8C8C]">[ {duration} ]</span>
+                  </p>
+                  <p className="text-[15px] leading-relaxed text-[#B0B0B0]">{body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Common questions */}
           <div className="mb-20">
-            <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-faint mb-10">
-              Common questions
-            </p>
-            <div className="space-y-0 border-t border-border">
-              {objections.map(({ q, a }) => (
+            <p className={`${label} mb-10`}>[ Common questions ]</p>
+            <div className="border-t border-border">
+              {questions.map(({ q, a }) => (
                 <div key={q} className="border-b border-border py-8">
-                  <p className="text-white font-semibold mb-3">{q}</p>
-                  <p className="text-muted-foreground text-sm leading-relaxed max-w-2xl">{a}</p>
+                  <p className="mb-3 font-heading text-xl font-medium tracking-[-0.01em] text-white">{q}</p>
+                  <p className="max-w-2xl text-[15px] leading-relaxed text-[#B0B0B0]">{a}</p>
                 </div>
               ))}
             </div>
           </div>
 
           {/* CTA */}
-          <div className="border-t border-border pt-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="flex flex-col justify-between gap-6 border-t border-border pt-12 md:flex-row md:items-center">
             <div>
-              <p className="text-white font-semibold text-lg mb-1">Ready to start?</p>
-              <p className="text-muted-foreground text-sm">30-minute call. No pitch. Let&apos;s see if there&apos;s a fit.</p>
+              <p className="mb-1 font-heading text-2xl font-medium tracking-[-0.02em]">
+                Start with one workflow. See the results.
+              </p>
+              <p className="text-sm text-[#B0B0B0]">Book a 30-minute demo session.</p>
             </div>
-            <Link
-              href="/contact"
-              className="shrink-0 inline-block bg-brand-orange hover:bg-brand-orange-hover text-white font-semibold px-7 py-4 text-[15px] tracking-wide transition-colors duration-150"
-            >
+            <Link href="/contact" className={`${primaryCta} shrink-0`}>
               Get in touch
             </Link>
           </div>
