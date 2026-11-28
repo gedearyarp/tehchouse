@@ -15,13 +15,13 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "TehcHouse — Digital Products That Scale",
+  title: "TehcHouse | Systems That Run Your Operations",
   description:
-    "We build software for businesses that need to move fast and look like they've been around longer. From 0 to 3 million users, acquired. Now building yours.",
+    "We build the systems that run your operations: custom operational systems, real-time dashboards, and automations built around how your business actually works.",
   openGraph: {
-    title: "TehcHouse — Digital Products That Scale",
+    title: "TehcHouse | Systems That Run Your Operations",
     description:
-      "From 0 to 3 million users, acquired. Now building yours.",
+      "Custom operational systems, real-time dashboards, and automations built around how your business actually works.",
     url: "https://tehchouse.com",
     siteName: "TehcHouse",
     images: [
@@ -29,15 +29,15 @@ export const metadata: Metadata = {
         url: "https://tehchouse.com/og.png",
         width: 1200,
         height: 630,
-        alt: "TehcHouse — Digital Products That Scale",
+        alt: "TehcHouse | Systems That Run Your Operations",
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "TehcHouse — Digital Products That Scale",
-    description: "From 0 to 3 million users, acquired. Now building yours.",
+    title: "TehcHouse | Systems That Run Your Operations",
+    description: "Custom operational systems, real-time dashboards, and automations built around how your business actually works.",
     images: ["https://tehchouse.com/og.png"],
   },
   metadataBase: new URL("https://tehchouse.com"),

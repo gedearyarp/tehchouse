@@ -298,3 +298,4 @@ Global CSS overrides go in `app/globals.css`, not in component files.
 | `//` service label prefix | Brand texture observed in brand materials; makes service cards distinctive |
 | No CMS in v1 | Delays first inquiry; blog takes 6–12 months to produce leads |
 | Contact page built first | Highest-ROI page; warm leads need the booking flow before the hero |
+| Home hero is a scroll-driven 3D story (2026-11) | Deliberate exception to the no-scroll-animation rule, home page only. Four chapters (Problem, Discovery, Build, Rollout) told with CSS 3D blocks. Blue = discovery, orange = launch; never both lit at once. Other pages keep minimal motion |
