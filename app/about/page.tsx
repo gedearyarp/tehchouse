@@ -3,10 +3,12 @@ import Link from "next/link";
 import Image from "next/image";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
+import { label, pageTitle, primaryCta } from "@/lib/styles";
 
 export const metadata: Metadata = {
-  title: "About — TehcHouse",
-  description: "TehcHouse is a digital product studio. We built Photosolve to 3M+ users before it was acquired.",
+  title: "About | TehcHouse",
+  description:
+    "World-class engineering, local business understanding. TehcHouse builds the systems that run your operations.",
 };
 
 const workedAt = [
@@ -19,138 +21,131 @@ const workedAt = [
   { name: "Xendit",    src: "/companies/xendit.png",    w: 1000, h: 431, cls: "h-8"  },
 ];
 
+const founders = [
+  {
+    name: "I Gede Arya Raditya Parameswara",
+    photo: "/team/arya.jpg",
+    link: { href: "https://linkedin.com/in/gedearyarp", text: "linkedin.com/in/gedearyarp" },
+    bio: [
+      "Software Engineer at Google, ex-Amazon, Grab, Xendit. ICPC World Finals Playoff.",
+      "Built PhotoSolve from zero, with no funding and no blueprint, to 3 million users worldwide. Profitable from day one and acquired by solvely.ai.",
+    ],
+  },
+  {
+    name: "Eldyn Yusuf",
+    photo: "/team/eldyn.jpg",
+    bio: [
+      "Business Expert. MSc Entrepreneurship at UCL, researching what makes creator-led product launches sell.",
+      "UCL School of Management Brand Ambassador, VC & PE Society.",
+    ],
+  },
+];
+
+const principles = [
+  {
+    title: "Start with one workflow",
+    body: "A 4-week pilot on your highest-impact problem. You see results before you commit to a full rollout.",
+  },
+  {
+    title: "Built around your process",
+    body: "We map how your team actually works first, then build the system around it. No forcing you into generic software.",
+  },
+  {
+    title: "We stay on",
+    body: "We roll out step by step, train your team, and keep improving as you grow. We built PhotoSolve and maintained it through acquisition.",
+  },
+];
+
 export default function AboutPage() {
   return (
     <>
       <Nav />
-      <main className="pt-16 flex flex-col items-center px-6 py-20 md:py-32">
+      <main className="flex flex-col items-center px-6 pt-36 pb-24 md:px-12 md:pt-44 md:pb-32">
         <div className="w-full max-w-[1200px]">
-          <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-faint mb-6 animate-fade-in-up">
-            About
-          </p>
-
-          <h1
-            className="text-4xl md:text-6xl font-extrabold leading-[1.02] text-white mb-6 max-w-2xl animate-fade-in-up"
-            style={{ fontFamily: "var(--font-archivo)", animationDelay: "80ms" }}
-          >
-            A small team
-            <br />
-            that ships
+          <p className={`${label} mb-8`}>[ About ]</p>
+          <h1 className={`${pageTitle} mb-6 max-w-[860px]`}>
+            World-class engineering, local business understanding.
           </h1>
-
-          <p
-            className="text-muted-foreground text-lg mb-20 max-w-lg animate-fade-in-up"
-            style={{ animationDelay: "160ms" }}
-          >
-            We built a product to 3 million users and sold it. Now we build products for businesses that want to grow online.
+          <p className="mb-20 max-w-xl text-lg text-[#B0B0B0]">
+            TehcHouse builds the systems that run your operations. We&apos;ve built a product to 3
+            million users and sold it. Now we bring that engineering to businesses that still run on
+            spreadsheets and chat.
           </p>
 
-          {/* Founder */}
-          <div className="border border-border mb-16">
-            <div className="p-10 md:p-16 border-b border-border">
-              <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-faint mb-8">
-                Who we are
-              </p>
+          {/* Team */}
+          <div className="mb-16 border border-border">
+            <div className="border-b border-border px-8 py-6 md:px-14">
+              <p className={label}>[ Our team ]</p>
             </div>
-
-            <div className="grid md:grid-cols-[1fr_380px]">
-              {/* Left — bio */}
-              <div className="p-10 md:p-16 md:border-r border-border border-b md:border-b-0">
-                <p className="text-white font-bold text-xl mb-1" style={{ fontFamily: "var(--font-archivo)" }}>
-                  Gede Arya — Founder
-                </p>
-                <a
-                  href="https://linkedin.com/in/gedearyarp"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm text-faint hover:text-brand-orange transition-colors mb-8 inline-block"
+            <div className="grid md:grid-cols-2">
+              {founders.map(({ name, photo, link, bio }, i) => (
+                <div
+                  key={name}
+                  className={`flex flex-col gap-8 p-8 md:p-14 ${i === 0 ? "border-b border-border md:border-b-0 md:border-r" : ""}`}
                 >
-                  linkedin.com/in/gedearyarp ↗
-                </a>
-                <p className="text-muted-foreground text-base leading-relaxed mb-5">
-                  Built Photosolve from zero — no funding, no team, no blueprint. Hit 3 million users worldwide. Profitable from day one. Acquired by solvely.ai.
-                </p>
-                <p className="text-muted-foreground text-base leading-relaxed mb-5">
-                  Now building digital products for established businesses — companies that are ready to grow online but don&apos;t want to bet their digital presence on a template or a freelancer.
-                </p>
-                <p className="text-muted-foreground text-base leading-relaxed">
-                  We care about outcomes. About the moment a business realizes their website is making them money. About shipping something you can be proud of.
-                </p>
-              </div>
-
-              {/* Right — photo + logos */}
-              <div className="flex flex-col">
-                {/* Photo */}
-                <div className="relative w-full aspect-square overflow-hidden">
                   <Image
-                    src="/gede.jpg"
-                    alt="Gede Arya — Founder, TehcHouse"
-                    fill
-                    className="object-cover grayscale"
-                    sizes="(max-width: 768px) 100vw, 380px"
+                    src={photo}
+                    alt={name}
+                    width={480}
+                    height={490}
+                    className="h-[240px] w-[235px] object-cover"
                   />
-                </div>
-
-                {/* Team has worked at */}
-                <div className="p-8 border-t border-border">
-                  <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-faint mb-5">
-                    Team has worked at
-                  </p>
-                  <div className="flex flex-wrap gap-6 items-center">
-                    {workedAt.map(({ name, src, w, h, cls }) => (
-                      <div key={name} className="opacity-40 hover:opacity-70 transition-opacity">
-                        <Image
-                          src={src}
-                          alt={name}
-                          width={w}
-                          height={h}
-                          className={`${cls} w-auto`}
-                        />
-                      </div>
-                    ))}
+                  <div>
+                    <h2 className="mb-3 text-[28px] font-medium leading-[1.1] tracking-[-0.03em]">{name}</h2>
+                    <p className="mb-5 font-mono text-[12px] tracking-[0.1em] text-brand-orange">[ CO-FOUNDER ]</p>
+                    <div className="space-y-3">
+                      {bio.map((line) => (
+                        <p key={line} className="text-[15px] leading-relaxed text-[#B0B0B0]">
+                          {line}
+                        </p>
+                      ))}
+                    </div>
+                    {link && (
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-5 inline-block text-sm text-[#8C8C8C] transition-colors hover:text-brand-orange"
+                      >
+                        {link.text} ↗
+                      </a>
+                    )}
                   </div>
                 </div>
+              ))}
+            </div>
+            <div className="border-t border-border p-8 md:px-14">
+              <p className={`${label} mb-6`}>[ Team has worked at ]</p>
+              <div className="flex flex-wrap items-center gap-x-10 gap-y-6">
+                {workedAt.map(({ name, src, w, h, cls }) => (
+                  <div key={name} className="opacity-50 transition-opacity hover:opacity-80">
+                    <Image src={src} alt={name} width={w} height={h} className={`${cls} w-auto`} />
+                  </div>
+                ))}
               </div>
             </div>
           </div>
 
           {/* How we work */}
-          <div className="mb-16">
-            <p className="text-[11px] font-semibold tracking-[0.1em] uppercase text-faint mb-10">
-              How we work
-            </p>
-            <div className="grid md:grid-cols-3 gap-px border border-border">
-              {[
-                {
-                  title: "Fixed scope, fixed price",
-                  body: "No surprises. We scope the project before any code is written. If scope changes, we talk about it first.",
-                },
-                {
-                  title: "We move fast",
-                  body: "Most projects launch in 4–12 weeks. We don't sit in planning meetings when we could be building.",
-                },
-                {
-                  title: "We stay available",
-                  body: "We built Photosolve and maintained it through acquisition. We don't disappear after launch.",
-                },
-              ].map(({ title, body }) => (
-                <div key={title} className="p-10 border-r border-b border-border last:border-r-0">
-                  <p className="text-white font-semibold mb-3">{title}</p>
-                  <p className="text-muted-foreground text-sm leading-relaxed">{body}</p>
+          <div className="mb-20">
+            <p className={`${label} mb-10`}>[ How we work ]</p>
+            <div className="grid border border-border md:grid-cols-3">
+              {principles.map(({ title, body }, i) => (
+                <div
+                  key={title}
+                  className={`p-8 md:p-10 ${i < principles.length - 1 ? "border-b border-border md:border-b-0 md:border-r" : ""}`}
+                >
+                  <p className="mb-3 font-heading text-xl font-medium tracking-[-0.01em] text-white">{title}</p>
+                  <p className="text-[15px] leading-relaxed text-[#B0B0B0]">{body}</p>
                 </div>
               ))}
             </div>
           </div>
 
           {/* CTA */}
-          <div className="border-t border-border pt-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <p className="text-muted-foreground">
-              Want to work together?
-            </p>
-            <Link
-              href="/contact"
-              className="shrink-0 inline-block bg-brand-orange hover:bg-brand-orange-hover text-white font-semibold px-7 py-4 text-[15px] tracking-wide transition-colors duration-150"
-            >
+          <div className="flex flex-col justify-between gap-6 border-t border-border pt-12 md:flex-row md:items-center">
+            <p className="font-heading text-2xl font-medium tracking-[-0.02em]">Want to work together?</p>
+            <Link href="/contact" className={`${primaryCta} shrink-0`}>
               Book a call
             </Link>
           </div>
